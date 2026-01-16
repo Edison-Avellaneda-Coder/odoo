@@ -17,29 +17,77 @@
         <field name="model">riwiscrum</field>
         <field name="arch" type="xml">
             <form>
+
                 <header>
                     <field name="status" widget="statusbar"/>
-                    <button name='review' confirm="¿Desea cambiar el estado a review?" string="Review" type="object" class="oe_highlight" invisible="status == 'review' or status in ['accepted','refused','cancel']"/>
-                    <button name='draft' confirm="¿Desea cambiar el estado a borrador?" string="Borrador" type="object" class="oe_highlight" invisible="status == 'draft' or status in ['accepted','refused','cancel']"/>
-                    <button name='running' confirm="¿Desea cambiar el estado a ejecución?" string="En ejecución" type="object" class="oe_highlight" invisible="status == 'running' or status in ['accepted','refused','cancel']"/>
-                    <button name='paused' confirm="¿Desea cambiar el estado a pausa?" string="Pausado" type="object" class="oe_highlight" invisible="status == 'paused' or status in ['accepted','refused','cancel']"/>
-                    <button name='accepted' confirm="¿Desea cambiar el estado a aceptado?" string="Aceptado" type="object" class="oe_highlight" invisible="status == 'accepted' or status in ['accepted','refused','cancel']"/>
-                    <button name='refused' confirm="¿Desea cambiar el estado a rechazado?" string="Rechazado" type="object" class="oe_highlight" invisible="status == 'refused' or status in ['accepted','refused','cancel']"/>
-                    <button name='cancel' confirm="¿Desea cambiar el estado a cancelado?" string="Cancelado" type="object" class="oe_highlight" invisible="status == 'cancel' or status in ['accepted','refused','cancel']"/>
+
+                    <button name="draft" string="Borrador" type="object"
+                        class="oe_highlight"
+                        confirm="¿Desea cambiar el estado a borrador?"
+                        invisible="status == 'draft' or status in ['accepted','refused','cancel']"/>
+
+                    <button name="review" string="Review" type="object"
+                        class="oe_highlight"
+                        confirm="¿Desea cambiar el estado a review?"
+                        invisible="status == 'review' or status in ['accepted','refused','cancel']"/>
+
+                    <button name="running" string="En ejecución" type="object"
+                        class="oe_highlight"
+                        confirm="¿Desea cambiar el estado a ejecución?"
+                        invisible="status == 'running' or status in ['accepted','refused','cancel']"/>
+
+                    <button name="paused" string="Pausado" type="object"
+                        class="oe_highlight"
+                        confirm="¿Desea cambiar el estado a pausa?"
+                        invisible="status == 'paused' or status in ['accepted','refused','cancel']"/>
+
+                    <button name="accepted" string="Aceptado" type="object"
+                        class="oe_highlight"
+                        confirm="¿Desea cambiar el estado a aceptado?"
+                        invisible="status in ['accepted','refused','cancel']"/>
+
+                    <button name="refused" string="Rechazado" type="object"
+                        class="oe_highlight"
+                        confirm="¿Desea cambiar el estado a rechazado?"
+                        invisible="status in ['accepted','refused','cancel']"/>
+
+                    <button name="cancel" string="Cancelado" type="object"
+                        class="oe_highlight"
+                        confirm="¿Desea cambiar el estado a cancelado?"
+                        invisible="status in ['accepted','refused','cancel']"/>
                 </header>
+
                 <sheet>
+
+                    <!-- RIBBONS -->
+                    <widget name="web_ribbon"
+                        title="ACEPTADO"
+                        bg_color="text-bg-success"
+                        invisible="status != 'accepted'"/>
+
+                    <widget name="web_ribbon"
+                        title="RECHAZADO"
+                        bg_color="text-bg-danger"
+                        invisible="status != 'refused'"/>
+
+                    <widget name="web_ribbon"
+                        title="CANCELADO"
+                        bg_color="text-bg-danger"
+                        invisible="status != 'cancel'"/>
+
                     <group>
                         <field name="name"/>
                     </group>
+
                     <group>
                         <field name="required_by"/>
                         <field name="accepted_by"/>
                         <field name="active"/>
                     </group>
-                    <notebook>
-                        <page name="tarea" string="Tareas">
 
-                        </page>
+                    <notebook>
+                        <page name="tarea" string="Tareas"/>
+
                         <page name="seguimiento" string="Seguimiento">
                             <group>
                                 <group>
@@ -55,6 +103,7 @@
                             </group>
                         </page>
                     </notebook>
+
                 </sheet>
             </form>
         </field>
@@ -67,5 +116,10 @@
     </record>
 
     <menuitem id="menu_riwiscrum_root" name="Riwiscrum" sequence="10"/>
-    <menuitem id="menu_riwiscrum_main" name="Registros" parent="menu_riwiscrum_root" action="action_riwiscrum" sequence="10"/>
+    <menuitem id="menu_riwiscrum_main"
+        name="Registros"
+        parent="menu_riwiscrum_root"
+        action="action_riwiscrum"
+        sequence="10"/>
+
 </odoo>
